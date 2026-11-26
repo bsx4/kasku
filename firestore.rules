@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // GANTI dengan email Anda dan istri (huruf kecil semua).
+    function anggota() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'bayusuhendra010@gmail.com',
+          'arinamanasikanabachtiar@gmail.com'
+        ];
+    }
+    match /kas/{dokumen=**} {
+      allow read, write: if anggota();
+    }
+  }
+}
