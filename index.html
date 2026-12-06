@@ -185,6 +185,12 @@ details.more[open]>summary .ic{transform:rotate(180deg)}
 .sync span{display:none!important}.sync .sd{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#94a3b8;border:2px solid var(--surface);box-sizing:content-box}
 .sync[data-s=ok] .sd{background:var(--in)}.sync[data-s=busy] .sd{background:var(--amber)}.sync[data-s=warn] .sd{background:var(--warn)}
 .sync[aria-current=page]{background:var(--brand-soft);color:var(--brand)}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--hero);color:#fff;animation:sOut .5s ease 1.1s forwards}
+#splash::before,#splash::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}#splash::before{width:420px;height:420px;right:-140px;top:-160px}#splash::after{width:280px;height:280px;left:-90px;bottom:-110px}
+.sp-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;animation:sIn .6s ease both}
+.sp-logo{width:84px;height:84px;border-radius:26px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:10px;box-shadow:0 0 0 10px rgba(255,255,255,.07)}.sp-logo .ic{width:42px;height:42px;stroke-width:1.8}
+.sp-in b{font:800 30px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}.sp-in small{font-size:14px;opacity:.85}
+@keyframes sIn{from{opacity:0;transform:translateY(12px) scale(.96)}}@keyframes sOut{to{opacity:0;visibility:hidden}}
 .ib.big{width:64px;height:64px;border-radius:20px}.ib.big .ic{width:28px;height:28px}.gtop .t{flex:1;display:flex;flex-direction:column;gap:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -232,6 +238,7 @@ details.more[open]>summary .ic{transform:rotate(180deg)}
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 3-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol>
 </defs></svg>
+<div id="splash" aria-hidden="true"><div class="sp-in"><span class="sp-logo"><svg class="ic"><use href="#i-wallet"/></svg></span><b>Kas Rumah</b><small>Catatan keuangan keluarga</small></div></div>
 <div class="app">
 <aside class="side">
   <div class="brand"><span class="logo"><svg class="ic lg"><use href="#i-wallet"/></svg></span>Kas Rumah</div>
